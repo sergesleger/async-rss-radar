@@ -136,6 +136,14 @@ class TestDatabase(unittest.TestCase):
         ]
         upsert_entries(entries, TEST_DB)
 
+        # Mettre à jour fetched_at de l'ancienne entrée pour simuler une insertion passée
+        with get_db_connection(TEST_DB) as conn:
+            conn.execute(
+                "UPDATE entries SET fetched_at = ? WHERE content_hash = ?",
+                ((now - timedelta(hours=48)).strftime("%Y-%m-%d %H:%M:%S"), "hash_old")
+            )
+            conn.commit()
+
         # Récupérer uniquement les entrées des dernières 24 heures
         recent_entries = get_entries(since_hours=24, db_path=TEST_DB)
         self.assertEqual(len(recent_entries), 1)
