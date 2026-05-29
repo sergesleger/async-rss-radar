@@ -1,6 +1,10 @@
 import os
 import subprocess
 import sys
+
+# Ajouter le dossier parent au PYTHONPATH pour les imports internes
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 from datetime import datetime
 import pandas as pd
 import streamlit as st
