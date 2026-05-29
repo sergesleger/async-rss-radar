@@ -68,7 +68,7 @@ st.markdown(
     }
     </style>
     """,
-    unsafe_style_allowed=True,
+    unsafe_allow_html=True,
 )
 
 # --- ENTÊTE ---
@@ -171,7 +171,7 @@ with tab_cards:
                     </p>
                 </div>
                 """,
-                unsafe_style_allowed=True,
+                unsafe_allow_html=True,
             )
 
 # TAB 2 : VUE TABLEAU INTERACTIF + EXPORT CSV
