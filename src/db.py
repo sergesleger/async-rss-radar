@@ -22,11 +22,11 @@ def init_db(db_path: str = "radar.db") -> None:
             """
             CREATE TABLE IF NOT EXISTS entries (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                feed_url TEXT NOT None,
-                title TEXT NOT None,
-                link TEXT NOT None,
+                feed_url TEXT NOT NULL,
+                title TEXT NOT NULL,
+                link TEXT NOT NULL,
                 published TEXT,
-                content_hash TEXT UNIQUE NOT None,
+                content_hash TEXT UNIQUE NOT NULL,
                 score INTEGER DEFAULT 0,
                 fetched_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
