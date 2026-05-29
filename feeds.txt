@@ -1,0 +1,4 @@
+http://feeds.bbci.co.uk/news/technology/rss.xml
+https://news.ycombinator.com/rss
+https://github.blog/feed/
+https://blog.python.org/feeds/posts/default?alt=rss
