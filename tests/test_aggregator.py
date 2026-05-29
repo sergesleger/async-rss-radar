@@ -46,7 +46,7 @@ class AsyncContextManagerMock:
         pass
 
 
-class TestAggregator(unittest.TestCase):
+class TestAggregator(unittest.IsolatedAsyncioTestCase):
     def test_calculate_hash(self):
         """Vérifie que le hash SHA256 est cohérent et déterministe."""
         h1 = calculate_hash("http://test.com", "Title 1")
